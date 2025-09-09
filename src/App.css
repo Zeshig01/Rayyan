@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&display=swap');
+
+body {
+  font-family: 'Source Serif Pro', serif;
+}
+
+:root {
+  --primary: #60cacb;
+  /* --primary: #00C4F4; */
+  
+  --webBackground: #021531;
+  --background: #030B15;
+  --bdSecondary: #202F3B;
+  --textPrimary: #2D336B;
+  --textGray: #888888;
+  --textSkyBlue: #4FD1C5;
+  /* --background: #F9FAFB; */
+  --body-font: 'Arial', sans-serif;
+  --heading-font: 'Roboto', sans-serif;
+  --bgfooter: #202F3B;
+}
+
+.rdt_Pagination button {
+  color: #fff !important; /* Makes pagination buttons (including arrows) white */
+  fill: #fff !important;  /* Ensures arrow icons are white */
+  background: transparent !important;
+  border: none;
+}
+
+.rdt_Pagination button:hover {
+  color: #030B15 !important;
+  background: #fff !important;
+}
+
+.rdt_Pagination button:disabled {
+  color: #fff !important;
+  fill: #fff !important;
+}
+.rdt_Pagination button:disabled:hover {
+  color: #030B15 !important;
+  fill: #030B15 !important;
+  background: #fff !important;
+}
+
+
+@layer utilities {
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+  }
+}
+
+
+
+html, body {
+  margin: 0;
+  font-family: monospace;
+  padding: 0;
+  height: 100%;
+  background: #021531; /* optional: if you want background for whole screen */
+}
+
+
+/* Custom cursor effect */
+.cursor {
+  position: fixed;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, rgba(0, 196, 244, 0.8) 20%, rgba(0, 196, 244, 0.2) 80%); /* Vibrant gradient */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1); /* Smooth, elastic movement */
+  box-shadow: 
+    0 0 10px rgba(0, 196, 244, 0.9),
+    0 0 20px rgba(0, 196, 244, 0.7),
+    0 0 40px rgba(0, 196, 244, 0.4),
+    0 0 60px rgba(0, 196, 244, 0.2); /* Multi-layered glow */
+}
+
+/* Pulsing trail effect */
+.cursor::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(2, 21, 49, 0.7) 30%, rgba(2, 21, 49, 0) 70%);
+  border-radius: 50%;
+  animation: pulse 1.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sparkle effect */
+.cursor::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: rgba(0, 196, 244, 0.9);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: sparkle 0.8s infinite ease-in-out;
+  opacity: 0.5;
+}
+
+/* Interactive state (e.g., hover on buttons/links) */
+.cursor.interactive {
+  transform: translate(-50%, -50%) scale(1.5);
+  background: radial-gradient(circle, rgba(0, 196, 244, 1) 20%, rgba(0, 196, 244, 0.4) 80%);
+  box-shadow: 
+    0 0 15px rgba(0, 196, 244, 1),
+    0 0 30px rgba(0, 196, 244, 0.8),
+    0 0 50px rgba(0, 196, 244, 0.5);
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Sparkle animation */
+@keyframes sparkle {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+}
+
+/* Disable cursor effect on touch devices */
+@media (pointer: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+  html, body {
+    cursor: auto;
+  }
+}
+
+/* Add this to your CSS file or a <style> tag */
+/* .apexcharts-grid .apexcharts-gridline[y1][y2]:first-child,
+.apexcharts-grid .apexcharts-gridline[y1][y2]:last-child {
+  display: none;
+} */
+
